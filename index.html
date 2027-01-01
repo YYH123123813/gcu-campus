@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-WnFA4njFA0jt8A/aMIJGq8FdE43ACYVy8NfwJSQm2vI=' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' https://gcu-campus-solo.eaau6503.workers.dev; worker-src 'self'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="loop6-version" content="GCU-b572d765f16ae7da"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2124"><title>风过晴屿 · 广城理校园漫游</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: data:; connect-src 'self' https://gcu-campus-solo.eaau6503.workers.dev; worker-src 'self'"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><meta name="loop6-version" content="GCU-488b7319ea9241d6"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2124"><title>风过晴屿 · 广城理校园漫游</title>
 <style>
 :root{color-scheme:dark;--a:#ffdb9e;--dim:#bed1ce;--glass:rgba(8,27,30,.82);--line:rgba(237,254,249,.2);--g:clamp(18px,3.25vw,66px)}
 *{box-sizing:border-box}html,body{height:100%;overflow:hidden;margin:0;background:#0a2427;color:#fff;font:14px -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}button,input{font:inherit}button{cursor:pointer;border:1px solid transparent;color:inherit;background:transparent;padding:0;user-select:none;-webkit-tap-highlight-color:transparent}button:hover{background-color:#ecfff51c}button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:3px}button:disabled{opacity:.42;cursor:default}svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}button,header,.flex{display:flex;align-items:center;justify-content:center;gap:9px}small,.muted{color:var(--dim);font-size:12px}main,#poster,#shade,#stage,#stage canvas,#reference{position:absolute;inset:0;width:100%;height:100%}#poster{object-fit:cover}#stage{touch-action:none;cursor:grab;background:linear-gradient(#83b8d1,#d2e5ea 48%,#e6e9e2 64%,#d2ddc7)}#stage:active{cursor:grabbing}#shade{pointer-events:none;background:linear-gradient(180deg,#03191ae6,transparent 21%,transparent 49%,#03151680 72%,#031718ee 100%)}.live #shade{background:linear-gradient(180deg,#061821c0,transparent 17%,transparent 79%,#031718a1 100%)}.live #poster,.live #start,.live #blurb,.live #filmstrip,.live #navwrap,.cover #stage,.cover #walking,.cover #home,.cover #compass,.cover #return,.cover #hud,.cover #cross,.live .tagline{display:none!important}
@@ -641,6 +641,110 @@ body:is(.sheet,.postOpen,.cover,.noUI,.photoSheet,.talking,.loading) #gcu-letter
 #gcu-home .lh-layout{box-sizing:border-box}
 #gcu-home .lh-card{max-height:calc(100dvh - 24px);overflow:auto}
 @media(max-height:510px) and (min-width:540px){#gcu-home #routes{grid-column:1/-1;margin:0}#gcu-home .lh-login{margin:0;grid-column:1/-1}}
+
+/* 手机大厅、加载状态和无 WebGL 图集 */
+:root{--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+#gcu-campus dialog:not([open]){display:none}
+#gcu-campus dialog.legacy-open{display:block;position:fixed;inset:0;z-index:2010}
+#gcu-campus .pt-sheet.legacy-open,#gcu-campus #campus-album.legacy-open{z-index:2020;box-shadow:0 0 0 120vmax #00151bcf}
+#gcu-home [data-lh=solo] small{color:#60411a;font-weight:600}
+#gcu-home .lh-retry{display:block;text-align:center;color:#8df1d1;line-height:44px}
+#gcu-home #quick{min-height:44px}
+#gcu-home[aria-busy=true] .lh-note{padding-bottom:10px;min-height:35px}
+#gcu-home[aria-busy=true] .lh-games{display:none}
+#gcu-home .lh-note span{overflow-wrap:anywhere}
+#gcu-home .lh-card{overscroll-behavior:contain}
+#campus-album{margin:auto;inset:0;width:100%;height:100%;height:100dvh;max-width:100%;max-height:100%;padding:max(10px,var(--safe-t)) max(10px,var(--safe-r)) max(10px,var(--safe-b)) max(10px,var(--safe-l));background:#051b21;color:#fff;border:0}
+#campus-album[open],#gcu-campus #campus-album.legacy-open{display:grid;grid-template-rows:auto 1fr auto;gap:10px}
+#campus-album .album-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
+#campus-album .album-frame{position:relative;min-height:0;display:grid;place-items:center}
+#album-image{position:absolute;width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+#album-state{position:relative;pointer-events:none}
+#campus-album button{background:#14414a;min-height:44px;padding:0 14px;white-space:nowrap;border-radius:14px;color:#94f1d2}
+@media(pointer:coarse),(max-width:740px){
+ html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+ button,select{touch-action:manipulation}
+ button,#stage,.pad,#touchKeys{-webkit-touch-callout:none;-webkit-user-select:none}
+ #gcu-home .lh-card{backdrop-filter:none;background:linear-gradient(140deg,#0e353ff5,#08282ff7);max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 16px)}
+ #gcu-home #quick,#search{font-size:16px}
+ #gcu-home .lh-note{line-height:1.45}
+ #gcu-campus .pt-sheet{position:fixed;inset:auto 0;max-height:calc(var(--keyboard-h,100vh) - 18px);top:calc(var(--keyboard-y,0px) + var(--keyboard-h,100vh) * .5);transform:translateY(-50%);overscroll-behavior:contain}
+ #invite-input{-webkit-user-select:text;scroll-margin:10px}
+ .pt-sheet:focus-within .pt-kicker{display:none}
+ #invite-status{line-height:1.5}
+ #gcu-home .lh-main:focus-visible{outline-offset:2px}
+ #ui{position:absolute;inset:var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);pointer-events:none}
+ :where(#ui)>*{pointer-events:auto}
+ #ui #shade,#ui #cross,#ui #status{pointer-events:none}
+ .move #pad{touch-action:none}
+ .move #pad span{left:calc(50% - 21px);top:calc(50% - 21px);pointer-events:none}
+ .live #cycle button{min-width:36px;min-height:40px}
+ #wake{bottom:max(12px,var(--safe-b));right:max(12px,var(--safe-r))}
+ .panel .close{width:40px;height:40px;flex:none}
+ .panel .chips button,.pick{min-height:42px}
+ #ui #status{line-height:1.6;text-align:center;max-width:calc(100vw - 40px)}
+ body.loading #ui>*:not(#status){visibility:hidden}
+ body.loading #ui #status{display:block;top:50%;width:max-content;margin:auto;transform:translate(-50%,-50%);padding:18px 24px;font-size:15px;border-radius:18px;background:#092f38f7}
+ body.loading #ui #status:before{content:"";display:inline-block;width:13px;height:13px;border:2px solid #b3efdf4d;border-top-color:#85f2d1;border-radius:50%;margin-right:10px;vertical-align:-3px;animation:campus-spin 1s linear infinite}
+}
+@keyframes campus-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body.loading #ui #status:before{animation:none}}
+@media(max-width:740px) and (orientation:portrait){
+ #gcu-home.lh-first .lh-layout{gap:clamp(10px,2.8vh,28px);padding:calc(var(--safe-t) + 11px) 12px calc(var(--safe-b) + 11px)}
+ #gcu-home.lh-first .lh-wordmark{gap:7px}
+ #gcu-home .lh-card{width:min(396px,100%);padding:18px 18px 13px;border-radius:22px;max-height:none;overflow:visible}
+ #gcu-home .lh-head{margin-bottom:12px}
+ #gcu-home .lh-games button{padding:7px 3px}
+ #gcu-home .lh-games{margin:10px 0 5px;padding-top:7px}
+ #gcu-home .lh-note{margin:7px 0 0;padding-top:10px}
+ #gcu-home .lh-login{margin-top:9px}
+ #gcu-home #routes{margin-top:11px}
+ #gcu-home [data-lh=solo] small{border-left:1px solid #865f284d;padding-left:10px}
+}
+@media(max-width:740px) and (max-height:705px) and (orientation:portrait){
+ #gcu-home.lh-first .lh-layout{gap:11px}
+ #gcu-home .lh-card{padding:13px 15px 10px}
+ #gcu-home .lh-head{margin-bottom:8px}
+ #gcu-home .lh-games button{padding:4px 3px}
+ #gcu-home .lh-games button span{width:38px;height:38px}
+ #gcu-home .lh-games small{font-size:12px}
+ #gcu-home .lh-main,#gcu-home [data-lh=solo]{min-height:48px}
+ #gcu-home .lh-note{padding-top:6px}
+}
+@media(max-width:740px) and (max-height:610px) and (orientation:portrait){
+ #gcu-home.lh-first .lh-wordmark{flex-direction:row;justify-content:space-between;padding-inline:8px}
+ #gcu-home .lh-title h1{font-size:26px}
+ #gcu-home .lh-games button{gap:8px}
+ #gcu-home .lh-games b{font-size:14px}
+}
+@media(max-height:510px) and (min-width:540px){
+ #gcu-home.lh-first .lh-layout,#gcu-home .lh-layout{padding:max(6px,var(--safe-t)) max(12px,var(--safe-r)) max(6px,var(--safe-b)) max(12px,var(--safe-l));grid-template-columns:minmax(0,1fr)}
+ #gcu-home .lh-card{width:min(665px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 12px;border-radius:18px}
+ #gcu-home .lh-main,#gcu-home [data-lh=solo]{grid-column:auto;min-height:45px}
+ #gcu-home .lh-games{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0}
+ #gcu-home .lh-games button small{display:none}
+ #gcu-home .lh-games button span{width:34px;height:34px}
+ #gcu-home .lh-games button b{font-size:14px}
+ #gcu-home .lh-note{grid-column:1/-1;text-align:center}
+ #gcu-home [data-lh=cancel],#gcu-home .lh-retry{grid-column:1/-1}
+}
+@media(max-width:650px) and (orientation:landscape){
+ #gcu-home [data-lh=solo] small{display:none}
+}
+
+@media(pointer:coarse) and (max-width:670px){
+ #gcu-home [data-lh=start]:focus:not(:active){outline-offset:-4px}
+ #gcu-home .lh-head h2:focus{outline:0}
+ #ui #touchKeys button{min-width:46px;min-height:46px}
+ #ui #campusHub,#ui #prefs,#ui #catalog{min-height:42px}
+ #ui #tools button{min-height:39px;min-width:39px}
+ .live #tools{gap:6px}
+}
+@media(orientation:landscape) and (pointer:coarse) and (max-height:500px){
+ .move #pad{bottom:60px;left:var(--g)}
+ #ui #touchKeys{bottom:61px}
+ #ui #cycle{bottom:9px}
+}
 </style></head><body class="cover">
 <main><div id="stage"></div><img id="poster" alt="校园模型 4K 画面"><div id="ui"><div id="shade"></div>
 <header><button id="campusHub" class="brand" aria-haspopup="dialog" aria-label="校园大厅与奶龙炸学校"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M1 5h46L39 10H9zM7 13h34L36 17H12zM10 20h28l-5 4H15zM14 27h20l-5 4H19zM2 38c9-6 14 6 23 0s14 5 21-1" stroke="currentColor"/></svg><span><strong>校园大厅</strong><em>单机版 · 玩法</em></span><i class="lh-signal"></i></button>
@@ -977,7 +1081,28 @@ Upstream rapier.es.js SHA-256 82b65114e949ed17969a5d0a3517b952f430ea524f4a19ce4a
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
-</script><div id="gcu-campus">
+
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</script><div id="gcu-campus">
  <div id="gcu-land" hidden><img alt=""><div></div></div>
  <dialog id="gcu-home" class="gcu-sheet lh-first" aria-labelledby="gcu-home-title">
   <div class="lh-layout"><div class="lh-wordmark">
@@ -986,8 +1111,8 @@ Upstream rapier.es.js SHA-256 82b65114e949ed17969a5d0a3517b952f430ea524f4a19ce4a
    <div class="lh-scene"><button data-lh="back" aria-label="上一处校园风景"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button data-lh="next" aria-label="下一处校园风景"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg><span aria-live="polite"></span></div>
   </div>
   <div class="lh-card">
-   <div class="lh-head"><h2 id="gcu-home-title">校园大厅</h2><span id="lh-connection">同学单机版</span><button data-lh="close" aria-label="关闭大厅" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-   <button class="lh-main" data-lh="start" autofocus><svg viewBox="0 0 24 24"><path d="M9 5l10 7-10 7z"/></svg><b>漫游全校</b><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+   <div class="lh-head"><h2 id="gcu-home-title" tabindex="-1">校园大厅</h2><span id="lh-connection">同学单机版</span><button data-lh="close" aria-label="关闭大厅" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+   <button class="lh-main" data-lh="start"><svg viewBox="0 0 24 24"><path d="M9 5l10 7-10 7z"/></svg><b>漫游全校</b><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
    <button class="lh-login" data-lh="solo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8q4 0 5 6l1 5q0 5-5 1l-2-2H9l-3 3q-4 2-4-2l1-5q1-6 5-6M6 11h4M8 9v4m7-1h.1m2-2h.1"/></svg><b>奶龙炸学校</b><small>单机 · CDK 解锁</small></button>
    <div id="routes"><label for="quick">校园直达</label><select id="quick" aria-label="选择校园地点"><option value="">选择路线</option><option value="b9West">创业园右转穿过 B7</option><option value="b7Fire">B7 消防门与围墙</option><option value="southShops">南门外十家商铺</option><option value="sunStatue">星欣湖 · 孙中山铜像</option><option value="b6Bridge">B6 二层空中连廊</option><option value="b6View">桥下步道</option><option value="b7Lane">B7 与 B9 楼间路</option><option value="b7Back">B7 返回创业园</option><option value="b9Park">黄小妮子工作室</option><option value="b1Gate">B1 连廊门</option><option value="eastStreet">校外美食街</option><option value="plan">全校地图</option></select></div>
    <div class="lh-games">
@@ -997,7 +1122,13 @@ Upstream rapier.es.js SHA-256 82b65114e949ed17969a5d0a3517b952f430ea524f4a19ce4a
    </div>
    <div class="lh-note" role="status" aria-live="polite"><span></span><progress hidden max="100" value="0" aria-label="校园资源载入进度"></progress></div>
    <button class="lh-view" data-lh="cancel" hidden>取消载入</button>
+   <a class="lh-retry" id="reload-campus" hidden>重新打开校园</a>
   </div></div>
+ </dialog>
+ <dialog id="campus-album" aria-label="校园图集">
+  <div class="album-bar"><strong>校园图集</strong><button id="album-back">返回大厅</button></div>
+  <div class="album-frame"><img id="album-image" alt=""><span id="album-state" role="status"></span></div>
+  <div class="album-bar"><button id="album-prev">上一张</button><span id="album-name" aria-live="polite"></span><button id="album-next">下一张</button></div>
  </dialog>
  <dialog class="pt-sheet" id="invite" aria-labelledby="invite-title">
   <div class="pt-kicker">LOOP 06　/　单机大作战</div>
@@ -1005,10 +1136,10 @@ Upstream rapier.es.js SHA-256 82b65114e949ed17969a5d0a3517b952f430ea524f4a19ce4a
   <p>每个 CDK 只能兑换一次。请在自己常用的浏览器兑换，之后在这里可直接进入。清除网站数据或更换设备会失去权限。</p>
   <form autocomplete="off">
    <label for="invite-input">一次性 CDK</label>
-   <input type="password" id="invite-input" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" maxlength="96" required aria-describedby="invite-status">
+   <input type="password" id="invite-input" enterkeyhint="done" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" maxlength="96" required aria-describedby="invite-status">
    <p role="status" id="invite-status">请勿使用无痕浏览器。</p>
    <div class="pt-buttons"><button type="button" data-dismiss>返回</button><button type="submit">兑换并进入</button></div>
   </form>
  </dialog>
 </div>
-<div id="gcu-start" role="status" style="position:fixed;inset:0;z-index:2100;background:#09292f;text-align:center;padding:40vh 20px 0">正在打开校园大厅… 若停留在此，请检查服务并用新版浏览器打开网址。<noscript>请启用 JavaScript。</noscript></div><script type="application/json" id="gcu-parts">{"parts":[{"id":"game","file":"assets/game-0-3d18661366752c8e.bin","size":6291456,"sha256":"3d18661366752c8e1e07ef35dd5b5f26a604cbdc457d87e20c3b62ea01fc36d1"},{"id":"game","file":"assets/game-1-39f8222fccdf4e9e.bin","size":1712456,"sha256":"39f8222fccdf4e9ed1743e550ebfa80cbcfbe30796261e20e98cee1c2ac4a094"},{"id":"data","file":"assets/data-0-5d5160b9255aee30.bin","size":720859,"sha256":"5d5160b9255aee30d9c06aa69dbbd1ff9d76366a8afb46acef8fb56c6ffcd32e"},{"id":"binary","file":"assets/binary-0-c1d22cad4c3032c0.bin","size":2024542,"sha256":"c1d22cad4c3032c0af55ca04a1fff10ccbfe77c5477cebf9f95a8d5e690bf97b"}],"views":{"stand":"assets/view-stand-f5935ef8968dee75.webp","gate":"assets/view-gate-1aeb4bfedda3a14c.webp","water":"assets/view-water-bc8030568952e22e.webp","horizon":"assets/view-horizon-86ba7c28e0d8fb5f.webp"},"soloSHA256":"64974131fba4c202004fbe78ac34ba6053c0eb5016025e96820bf09b1f5f025a","version":"GCU-b572d765f16ae7da","routes":["a5","arcade","b1Gate","b6Bridge","b6View","b7","b7Back","b7Fire","b7Lane","b7ramp","b7steps","b9Campus","b9Park","b9Return","b9Street","b9Studio","b9Tour","b9West","booth","c11","c15","c15South","c17","c23","c2East","c2Track","c4Track","c6eaves","c6low","c6step","clinic","coffee","courtApproach","courtExit","courtStraight","crossCourt","director","dorm","dormDining","drive","driveAdmin","driveLake","driveLibrary","drivePalm","eastBall1","eastBall2","eastBall3","eastReturn","eastStreet","escDown","escalator","escalator4","f1down","f1up","f3down","f3turn","f3white","fixed","flagStair","flagWalk","floor4","food1","food3","food3Gym","food3fork","food3r","fourfull","garden3","gardenLink","gate5","gateReturn","gateWalk","gateway","grey","gymLink","hill","inside5","lakeReturn","lakeWalk","lakefront","letters","lib","library","locker","newLibEast","newLibLoop","newLibSouth","newLibTurn","newLibWest","northSpur","oldAir","oldAtrium","oldCircuit","oldPlaza","oldReturn","oldSkylight","parcel","parcelStore","parcelWalk","parking","plan","ramp","recycle","red","redBack","redLeft","redLevel","redRight","roadToA5","roles","romance","roof","rtx5080","sameLevel","shopsWalk","sideA1","sideA2","sideA3","sideA4","sideWalk","skyNames","southPitch","southReturn","southShops","stairs4a","stand","steel","steelGate","streetEastView","streetWestView","summit","sunStatue","teach","through0","toFourth","track","trackC2","trackIn-33","trackIn0","trackIn28","trackNorth","trackView","trackedge","treeBay","treeLane","turnstile","under","underCross","volley","westLane","westReturn","westStreet","white","whiteSpan","whiter"],"soloMode":"cloud"}</script><script src="assets/hall-5a7140e278c50348.js" integrity="sha256-WnFA4njFA0jt8A/aMIJGq8FdE43ACYVy8NfwJSQm2vI=" crossorigin="anonymous"></script></body></html>
+<div id="gcu-start" role="status" style="position:fixed;inset:0;z-index:2100;background:#09292f;text-align:center;padding:40vh 20px 0">正在打开校园大厅…<br><small>如长时间没有响应，请检查网络并使用新版浏览器。</small><br><a href="?reload=GCU-488b7319ea9241d6" style="display:inline-block;padding:16px;color:#8de8ca">重新打开</a><noscript>请启用 JavaScript。</noscript></div><script type="application/json" id="gcu-parts">{"parts":[{"id":"game","file":"assets/game-0-b381c20c146171ac.bin","size":786432,"sha256":"b381c20c146171acc52a846ec49f9fefc60c2c95cb031e689f2ce25dfec18cad"},{"id":"game","file":"assets/game-1-ecad297e31959cdb.bin","size":786432,"sha256":"ecad297e31959cdb7c81b8e34b3bc3cc5df14fcfa6c189170805de44206eeed4"},{"id":"game","file":"assets/game-2-05196e2bbcd1a429.bin","size":786432,"sha256":"05196e2bbcd1a4299692815ddbf2e6c2a7fb1bbc9ee46e51303140da01171355"},{"id":"game","file":"assets/game-3-08a8597ec44db5fc.bin","size":695484,"sha256":"08a8597ec44db5fcb8b17a0623231e181d146a98da76bbda16d7609d4f59533a"},{"id":"world","file":"assets/world-0-17a9576e1312b2bf.bin","size":786432,"sha256":"17a9576e1312b2bf78b1315ce62faf8552941f90933c526c8c32e9fdf4a368da"},{"id":"world","file":"assets/world-1-6db0fb46b18e3f4a.bin","size":590480,"sha256":"6db0fb46b18e3f4aab5a02ab24d85fa18d3c87da74ce02ab40d95b4edac660c5"},{"id":"data","file":"assets/data-0-5d5160b9255aee30.bin","size":720859,"sha256":"5d5160b9255aee30d9c06aa69dbbd1ff9d76366a8afb46acef8fb56c6ffcd32e"},{"id":"binary","file":"assets/binary-0-444a43a9a65a1889.bin","size":786432,"sha256":"444a43a9a65a188981244108ac3830ea15e9fddbfeab3a52fca475ab3a3980c4"},{"id":"binary","file":"assets/binary-1-b8307b972cde72fb.bin","size":786432,"sha256":"b8307b972cde72fb789a331b13e094085897a3485ac1c0c060ef9e94799144a4"},{"id":"binary","file":"assets/binary-2-32c3817691dfc63d.bin","size":498419,"sha256":"32c3817691dfc63dd57393e6572e5374ed588c888ec62228975720edec6565ad"}],"views":{"stand":"assets/view-stand-f5935ef8968dee75.webp","gate":"assets/view-gate-1aeb4bfedda3a14c.webp","water":"assets/view-water-bc8030568952e22e.webp","horizon":"assets/view-horizon-86ba7c28e0d8fb5f.webp"},"soloSHA256":"64974131fba4c202004fbe78ac34ba6053c0eb5016025e96820bf09b1f5f025a","version":"GCU-488b7319ea9241d6","album":[["core","星欣湖"],["campus","全校鸟瞰"],["library","新图书馆"],["roof","新馆屋顶"],["stand","田径场"],["pool","游泳中心"],["scienceAir","科创中心"],["adminAir","行政楼"],["crescent","商业街"],["round","南门环岛"],["oldAir","原图书馆"],["a6","A6 教学楼"],["gym","体育馆"],["centre","学生活动中心"],["gate","南门"],["dorm","宿舍样板"],["water","亲水台"],["garden","林间雕塑"],["north","北区"],["front","南门中轴"],["lake","新馆西岸"],["atrium","新馆天井"],["admin","行政楼正门"],["science","科创中心转角"],["tech","科创中心对景"],["circle","环岛正面"],["stone","校名石近景"],["east","东教学区"],["teaching","西教学区"],["old","原馆湖面"],["shops","商业街立面"],["track","运动场鸟瞰"],["pitch","球场西侧"],["bleachers","主席台"],["courts","北区篮球场"],["sport","文体中心"],["plan","校园总平面"],["horizon","教学区上空"],["loop","湖畔文体区"],["walk1","步入南门"],["walk2","沿湖步行"],["walk3","新馆步行视角"],["bunk","床桌细节"]],"routes":["a5","arcade","b1Gate","b6Bridge","b6View","b7","b7Back","b7Fire","b7Lane","b7ramp","b7steps","b9Campus","b9Park","b9Return","b9Street","b9Studio","b9Tour","b9West","booth","c11","c15","c15South","c17","c23","c2East","c2Track","c4Track","c6eaves","c6low","c6step","clinic","coffee","courtApproach","courtExit","courtStraight","crossCourt","director","dorm","dormDining","drive","driveAdmin","driveLake","driveLibrary","drivePalm","eastBall1","eastBall2","eastBall3","eastReturn","eastStreet","escDown","escalator","escalator4","f1down","f1up","f3down","f3turn","f3white","fixed","flagStair","flagWalk","floor4","food1","food3","food3Gym","food3fork","food3r","fourfull","garden3","gardenLink","gate5","gateReturn","gateWalk","gateway","grey","gymLink","hill","inside5","lakeReturn","lakeWalk","lakefront","letters","lib","library","locker","newLibEast","newLibLoop","newLibSouth","newLibTurn","newLibWest","northSpur","oldAir","oldAtrium","oldCircuit","oldPlaza","oldReturn","oldSkylight","parcel","parcelStore","parcelWalk","parking","plan","ramp","recycle","red","redBack","redLeft","redLevel","redRight","roadToA5","roles","romance","roof","rtx5080","sameLevel","shopsWalk","sideA1","sideA2","sideA3","sideA4","sideWalk","skyNames","southPitch","southReturn","southShops","stairs4a","stand","steel","steelGate","streetEastView","streetWestView","summit","sunStatue","teach","through0","toFourth","track","trackC2","trackIn-33","trackIn0","trackIn28","trackNorth","trackView","trackedge","treeBay","treeLane","turnstile","under","underCross","volley","westLane","westReturn","westStreet","white","whiteSpan","whiter"],"soloMode":"cloud"}</script><script src="assets/hall-db72b0fd47ec4b85.js" integrity="sha256-23Kw/UfsS4WVW2sbuD6964SpgUnqtKE8cofisyypHcQ=" crossorigin="anonymous"></script></body></html>
